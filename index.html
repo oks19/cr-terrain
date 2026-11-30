@@ -67,6 +67,13 @@ a.nav { display:block; text-align:center; text-decoration:none; background:#eef3
 .card.acces { border-left:5px solid #d68910; }
 .acces-t { font-weight:800; margin-bottom:6px; }
 .acces-txt { white-space:pre-line; font-size:15px; line-height:1.45; }
+.tour { border:2px solid var(--blue); }
+.ttitle { font-weight:800; color:var(--blue); font-size:16px; margin-bottom:8px; }
+.tstep { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; }
+.tnum { background:var(--blue); color:#fff; font-weight:800; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex:none; }
+.theure { background:#fff1e0; color:#c25e00; border:1px solid #f0a050; border-radius:6px; padding:1px 6px; font-size:13px; font-weight:800; white-space:nowrap; }
+.tcontact { display:flex; align-items:center; gap:10px; margin-top:6px; padding:10px; background:#eef4fa; border-radius:8px; line-height:1.35; }
+.tcall { background:var(--green); color:#fff; text-decoration:none; font-weight:700; border-radius:8px; padding:10px 12px; white-space:nowrap; }
 .alerte { margin-top:6px; background:#fff1e0; color:#c25e00; border:1px solid #f0a050; border-radius:6px; padding:4px 7px; font-size:13px; font-weight:800; line-height:1.3; }
 .alerte.big { margin-top:10px; font-size:15px; padding:9px 11px; }
 .note { margin-top:10px; background:#fdf2e3; color:#8a5a1e; border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; }
@@ -86,8 +93,8 @@ a.nav { display:block; text-align:center; text-decoration:none; background:#eef3
    ============================================================ */
 
 // Données des sites : chiffrées, injectées par build.js (déchiffrées après connexion)
-const SEC = {"iter":310000,"data":{"iv":"9MMw2DJ/ohQt5usT","ct":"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"},"users":{"rLLolqbtEkLmUvNaCmMTMO":{"salt":"qKpySn+uSgauUqvHiYBAbA==","iv":"aMfTj6v/g7NT4B56","wk":"KX1qYe/WgKvFCKTQTwrbOR3ARwr2+ZfB0D1bNOH9sMv/2j527JgsRQR+uFsZ7cIv"},"yVNjUGKrc/Akkv663vYv0p":{"salt":"stcykVtMdvCKQAS+kDReAQ==","iv":"50agexiMh/q6mYFf","wk":"ihTsEmFIq3AtnKieaSKGg6iRybKY3w/yEf2DYGKe1eQN2kOXDaxSUJq9Q2KlUwVw"},"HZ6TDYK1Y4mw168zZaXgTP":{"salt":"Kd06Vi00Bb3BY02AdxchKQ==","iv":"h0ZdzG3HWL8Gz6b1","wk":"jN0TE2K7v1xu5MEHAlYSElkrE1eUKuh7RqRqSYtuE4bbPux7vtkdqaYzQqwBJnIt"}},"docs":[{"name":"FIR Nationale Orange.pdf","file":"fir-m9OJogae.bin","iv":"qwafq4mdmorEdc72"}]};
-const BUILD = '2026-11-27 13:21';
+const SEC = {"iter":310000,"data":{"iv":"1BEWDbeiBD/eCzPc","ct":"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"},"users":{"rLLolqbtEkLmUvNaCmMTMO":{"salt":"qKpySn+uSgauUqvHiYBAbA==","iv":"iLoL5wMV0bLgw+oa","wk":"bxTvF5k9KqAbaQsccIPHetUb50TskcCoctd108TMsQna9/olImNnak3HalDgIv36"},"yVNjUGKrc/Akkv663vYv0p":{"salt":"stcykVtMdvCKQAS+kDReAQ==","iv":"YheYhkMP+j3vv8m8","wk":"nvUWZ5r8w1hMy+HBO/jFQ6MujM/a0hSjVDxZAz7maJgEzbGeJsFbH99yYm0+0etM"},"HZ6TDYK1Y4mw168zZaXgTP":{"salt":"Kd06Vi00Bb3BY02AdxchKQ==","iv":"6RtfRQ2ayIRfF9UT","wk":"N5cr+0St22Lo9X1eFz9Haba67SUHlZpsFM18EdoofuIXKtPGygg9s4Xx6SKAf71I"}},"docs":[{"name":"FIR Nationale Orange.pdf","file":"fir-hwgw0HhY.bin","iv":"RFtYadi4Pn72Rq6/"}]};
+const BUILD = '2026-11-30 09:26';
 
 // Parcours : 2 photos avant, intervention, 6 photos après, fin
 // cap = légende dans le PDF (toujours en français)
@@ -138,7 +145,7 @@ const CAUSES_ACCES = {
 const I18N = {
   fr: {
     app:'CR Installation électrique Juniper', back:'← Retour', planning:'Planning du {0}', nodate:'Sans date', addSite:'+ Ajouter un site', fir:'📄 FIR Nationale Orange (consignes sécurité)', firWait:'📄 FIR Nationale Orange – chargement…', savePh:'💾 Enregistrer les photos dans le téléphone', savePhIos:'Dans le menu qui s’ouvre, choisissez « Enregistrer les images » : elles iront dans Photos.', savePhNone:'Aucune photo à enregistrer.',
-    st_todo:'À faire', st_progress:'En cours', st_done:'Fait', st_nok:'Non fait', repasse:'Repasse',
+    st_todo:'À faire', st_progress:'En cours', st_done:'Fait', st_nok:'Non fait', repasse:'Repasse', t_title:'🚐 Tournée du jour', t_contact:'Contact accès', t_call:'Appeler',
     f_title:'Ajouter un site', f_nro:'Code site (NRO / NRA) *', f_adr:'Adresse', f_cp:'Code postal', f_ville:'Ville', f_date:'Date prévue', f_add:'Ajouter au planning',
     e_nro:'Le code site est obligatoire.', e_dup:'Ce site est déjà dans le planning.',
     i_site:'Site', i_adr:'Adresse', i_date:'Date prévue', i_inter:'Intervention', i_motif:'Motif',
@@ -178,7 +185,7 @@ const I18N = {
   },
   sq: {
     app:'Raport – Instalim elektrik Juniper', back:'← Kthehu', planning:'Plani i {0}', nodate:'Pa datë', addSite:'+ Shto një objekt', fir:'📄 FIR Kombëtare Orange (udhëzime sigurie)', firWait:'📄 FIR Kombëtare Orange – po ngarkohet…', savePh:'💾 Ruaj fotot në telefon', savePhIos:'Në menunë që hapet, zgjidh « Ruaj imazhet »: do të shkojnë te Fotot.', savePhNone:'Nuk ka foto për të ruajtur.',
-    st_todo:'Për t’u bërë', st_progress:'Në proces', st_done:'Kryer', st_nok:'Pa kryer', repasse:'Rikthim',
+    st_todo:'Për t’u bërë', st_progress:'Në proces', st_done:'Kryer', st_nok:'Pa kryer', repasse:'Rikthim', t_title:'🚐 Turi i sotëm', t_contact:'Kontakti për hyrjen', t_call:'Telefono',
     f_title:'Shto një objekt', f_nro:'Kodi i objektit (NRO / NRA) *', f_adr:'Adresa', f_cp:'Kodi postar', f_ville:'Qyteti', f_date:'Data e planifikuar', f_add:'Shto në plan',
     e_nro:'Kodi i objektit është i detyrueshëm.', e_dup:'Ky objekt është tashmë në plan.',
     i_site:'Objekti', i_adr:'Adresa', i_date:'Data e planifikuar', i_inter:'Ndërhyrja', i_motif:'Arsyeja',
@@ -331,6 +338,7 @@ function renderPlanning() {
   sites.forEach(s => (groups[s.datePlan || t('nodate')] ||= []).push(s));
   $app.innerHTML = bar(t('app')) + `<main>
     ${firButton()}
+    ${tourCard()}
     ${Object.entries(groups).map(([d, list]) => `<h2>${/d/.test(d) ? t('planning', esc(d)) : esc(d)}</h2>` + list.map(s => `
       <div class="card site" onclick="openSite('${esc(s.nro)}')">
         <div class="nro">${esc(s.nro)}</div>
@@ -343,6 +351,28 @@ function renderPlanning() {
     <div style="margin-top:6px;text-align:center;font-size:12px" class="muted">${t('version', esc(BUILD))}</div>
   </main>`;
   scrollTo(0, 0);
+}
+
+// Carte « Tournée du jour » : ordre des sites, heure de RDV et contact (masquée une fois la date passée)
+let TOUR = null;
+function tourCard() {
+  if (!TOUR || !TOUR.etapes || !TOUR.etapes.length) return '';
+  const [d, m, y] = String(TOUR.date || '').split('/').map(Number);
+  if (y && new Date(y, m - 1, d, 23, 59) < new Date()) return '';
+  const steps = TOUR.etapes.map((e, i) => {
+    const s = siteBy(e.nro);
+    return `<div class="tstep" ${s ? `onclick="openSite('${esc(e.nro)}')"` : ''}>
+      <span class="tnum">${i + 1}</span>
+      <div style="flex:1"><b>${esc(e.nro)}</b>${loc(e.heure) ? ` <span class="theure">🕑 ${esc(loc(e.heure))}</span>` : ''}${s ? `<div class="muted" style="font-size:13px">${esc(s.ville)}</div>` : ''}</div>
+      ${s ? pillHTML(s) : ''}
+    </div>`;
+  }).join('');
+  const c = TOUR.contact;
+  const contact = c ? `<div class="tcontact">
+      <div style="flex:1"><div class="muted" style="font-size:13px">👤 ${esc(loc(c.role) || t('t_contact'))}</div><b>${esc(c.nom)}</b><div>${esc(c.tel)}</div></div>
+      ${c.tel ? `<a class="tcall" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ''))}">📞 ${t('t_call')}</a>` : ''}
+    </div>` : '';
+  return `<div class="card tour"><div class="ttitle">${t('t_title')}${TOUR.date ? ` – ${esc(TOUR.date)}` : ''}</div>${steps}${contact}</div>`;
 }
 
 function renderAddSite() {
@@ -959,7 +989,7 @@ async function init() {
   if (saved && SEC) {
     try {
       const data = await openData(saved.id, b64d(saved.kek));
-      session = saved; applyPlanning(data.sites); prepareDocs(); return renderPlanning();
+      session = saved; TOUR = data.tour || null; applyPlanning(data.sites); prepareDocs(); return renderPlanning();
     } catch (e) { localStorage.removeItem(SESS_KEY); return renderLogin('login_exp'); }
   }
   renderLogin();
@@ -996,6 +1026,7 @@ async function doLogin() {
     const data = await openData(id, kekRaw);
     session = { id, login, kek: b64e(kekRaw) };
     localStorage.setItem(SESS_KEY, JSON.stringify(session));
+    TOUR = data.tour || null;
     applyPlanning(data.sites);
     prepareDocs();
     renderPlanning();
