@@ -68,9 +68,13 @@ a.nav { display:block; text-align:center; text-decoration:none; background:#eef3
 .acces-t { font-weight:800; margin-bottom:6px; }
 .acces-txt { white-space:pre-line; font-size:15px; line-height:1.45; }
 .tour { border:2px solid var(--blue); }
-.tmap { height:230px; border-radius:8px; overflow:hidden; border:1px solid var(--line); margin-bottom:8px; background:#e8eef4; z-index:0; position:relative; }
-.tmapoff { padding:90px 12px; text-align:center; font-size:13px; }
-.tpin { width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); font-size:15px; }
+.tmap { height:260px; border-radius:8px; overflow:hidden; border:1px solid var(--line); margin-bottom:8px; background:#e8eef4; }
+.tmap iframe { width:100%; height:100%; border:0; display:block; }
+.tbtns { display:flex; flex-direction:column; gap:4px; flex:none; }
+.tb { width:40px; height:34px; border:1px solid var(--line); background:#eef3f8; color:var(--blue); border-radius:8px; font-size:15px; font-weight:800; padding:0; }
+.tb:disabled { opacity:.3; }
+.tdel { color:var(--red); }
+.tadd { display:block; margin-top:8px; background:var(--blue); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:14px; font-weight:700; }
 .titin { display:block; text-align:center; margin-bottom:6px; }
 .ttitle { font-weight:800; color:var(--blue); font-size:16px; margin-bottom:8px; }
 .tstep { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; }
@@ -97,8 +101,8 @@ a.nav { display:block; text-align:center; text-decoration:none; background:#eef3
    ============================================================ */
 
 // Données des sites : chiffrées, injectées par build.js (déchiffrées après connexion)
-const SEC = {"iter":310000,"data":{"iv":"iWoM0dtZ7DHXVMgz","ct":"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"},"users":{"rLLolqbtEkLmUvNaCmMTMO":{"salt":"qKpySn+uSgauUqvHiYBAbA==","iv":"jaUnrNNkoHLQ9O5P","wk":"0lSTq1ylRRrYVWxjsBrtjLijbSKjJyig2Uh4gEWEWa+XmsB9N8XHayGS/RsJh7IL"},"yVNjUGKrc/Akkv663vYv0p":{"salt":"stcykVtMdvCKQAS+kDReAQ==","iv":"Kk56pMiokDMYv8/a","wk":"586NSufqoFr7Vv5rV+tJJPoyZKGN22l5XIOuIvn+U9uhhiKYcINuT8VGE/hN7+kI"},"HZ6TDYK1Y4mw168zZaXgTP":{"salt":"Kd06Vi00Bb3BY02AdxchKQ==","iv":"xxoWF6Bls+zLQMge","wk":"kcpoKjow6lpzyZw4BxI2qAzhcywXyccsmavHSy1VTl/UtWbpKc764v1hdjARoL7O"}},"docs":[{"name":"FIR Nationale Orange.pdf","file":"fir-TXXhS8tr.bin","iv":"LCkpSbVoa6+a2O8r"}]};
-const BUILD = '2026-11-30 09:32';
+const SEC = {"iter":310000,"data":{"iv":"qhPRAe7ZKdi8/KeX","ct":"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"},"users":{"rLLolqbtEkLmUvNaCmMTMO":{"salt":"qKpySn+uSgauUqvHiYBAbA==","iv":"6HvrNNW3w4t40/rZ","wk":"0lgr+QB4tL7KMOyx8a54WFVjG71oa8EwWFlZRhbhL6vUyrJXDVdhPTQVoXv27qov"},"yVNjUGKrc/Akkv663vYv0p":{"salt":"stcykVtMdvCKQAS+kDReAQ==","iv":"P0G8GMY7pJSthMmF","wk":"OYmzb3zih3P4hRbOWRhq9bwfnNk33A1ILavNJyCE7eyWtVRfsbzRPFt0srAQgC9K"},"HZ6TDYK1Y4mw168zZaXgTP":{"salt":"Kd06Vi00Bb3BY02AdxchKQ==","iv":"pY0q3kssdGMojdyg","wk":"9eUQvt4WpZsnaOjuEGQo+vlVD0+sMSPcg7y67b4NJwlGJqjFZuy2QSXJ/UH1Uiwr"}},"docs":[{"name":"FIR Nationale Orange.pdf","file":"fir-EgHmszqO.bin","iv":"dwPpyVgIXv4gkVzS"}]};
+const BUILD = '2026-11-30 09:35';
 
 // Parcours : 2 photos avant, intervention, 6 photos après, fin
 // cap = légende dans le PDF (toujours en français)
@@ -149,7 +153,7 @@ const CAUSES_ACCES = {
 const I18N = {
   fr: {
     app:'CR Installation électrique Juniper', back:'← Retour', planning:'Planning du {0}', nodate:'Sans date', addSite:'+ Ajouter un site', fir:'📄 FIR Nationale Orange (consignes sécurité)', firWait:'📄 FIR Nationale Orange – chargement…', savePh:'💾 Enregistrer les photos dans le téléphone', savePhIos:'Dans le menu qui s’ouvre, choisissez « Enregistrer les images » : elles iront dans Photos.', savePhNone:'Aucune photo à enregistrer.',
-    st_todo:'À faire', st_progress:'En cours', st_done:'Fait', st_nok:'Non fait', repasse:'Repasse', t_title:'🚐 Tournée du jour', t_contact:'Contact accès', t_call:'Appeler', t_itin:'Itinéraire des 3 sites (Google Maps)', t_open:'Ouvrir le site', t_nomap:'Plan indisponible hors réseau',
+    st_todo:'À faire', st_progress:'En cours', st_done:'Fait', st_nok:'Non fait', repasse:'Repasse', t_title:'🚐 Tournée du jour', t_contact:'Contact accès', t_call:'Appeler', t_itin:'Lancer l’itinéraire ({0} sites) – Google Maps', t_add:'Ajouter à la tournée du jour', t_del:'Retirer', t_delQ:'Retirer {0} de la tournée du jour ?', t_up:'Monter', t_down:'Descendre', t_reset:'Revenir à l’ordre prévu', t_empty:'Aucun site dans la tournée.',
     f_title:'Ajouter un site', f_nro:'Code site (NRO / NRA) *', f_adr:'Adresse', f_cp:'Code postal', f_ville:'Ville', f_date:'Date prévue', f_add:'Ajouter au planning',
     e_nro:'Le code site est obligatoire.', e_dup:'Ce site est déjà dans le planning.',
     i_site:'Site', i_adr:'Adresse', i_date:'Date prévue', i_inter:'Intervention', i_motif:'Motif',
@@ -189,7 +193,7 @@ const I18N = {
   },
   sq: {
     app:'Raport – Instalim elektrik Juniper', back:'← Kthehu', planning:'Plani i {0}', nodate:'Pa datë', addSite:'+ Shto një objekt', fir:'📄 FIR Kombëtare Orange (udhëzime sigurie)', firWait:'📄 FIR Kombëtare Orange – po ngarkohet…', savePh:'💾 Ruaj fotot në telefon', savePhIos:'Në menunë që hapet, zgjidh « Ruaj imazhet »: do të shkojnë te Fotot.', savePhNone:'Nuk ka foto për të ruajtur.',
-    st_todo:'Për t’u bërë', st_progress:'Në proces', st_done:'Kryer', st_nok:'Pa kryer', repasse:'Rikthim', t_title:'🚐 Turi i sotëm', t_contact:'Kontakti për hyrjen', t_call:'Telefono', t_itin:'Itinerari i 3 objekteve (Google Maps)', t_open:'Hap objektin', t_nomap:'Harta nuk shfaqet pa internet',
+    st_todo:'Për t’u bërë', st_progress:'Në proces', st_done:'Kryer', st_nok:'Pa kryer', repasse:'Rikthim', t_title:'🚐 Turi i sotëm', t_contact:'Kontakti për hyrjen', t_call:'Telefono', t_itin:'Nis itinerarin ({0} objekte) – Google Maps', t_add:'Shto në turin e sotëm', t_del:'Hiq', t_delQ:'Ta heq {0} nga turi i sotëm?', t_up:'Lart', t_down:'Poshtë', t_reset:'Kthehu te radha e planifikuar', t_empty:'Asnjë objekt në tur.',
     f_title:'Shto një objekt', f_nro:'Kodi i objektit (NRO / NRA) *', f_adr:'Adresa', f_cp:'Kodi postar', f_ville:'Qyteti', f_date:'Data e planifikuar', f_add:'Shto në plan',
     e_nro:'Kodi i objektit është i detyrueshëm.', e_dup:'Ky objekt është tashmë në plan.',
     i_site:'Objekti', i_adr:'Adresa', i_date:'Data e planifikuar', i_inter:'Ndërhyrja', i_motif:'Arsyeja',
@@ -339,7 +343,7 @@ function bar(title, back) {
 function renderPlanning() {
   current = null; rerender = renderPlanning;
   const groups = {};
-  const inTour = new Set(tourActive() ? TOUR.etapes.map(e => e.nro) : []);
+  const inTour = new Set(tourOrder());
   sites.filter(s => !inTour.has(s.nro)).forEach(s => (groups[s.datePlan || t('nodate')] ||= []).push(s));
   $app.innerHTML = bar(t('app')) + `<main>
     ${firButton()}
@@ -347,7 +351,7 @@ function renderPlanning() {
     ${Object.entries(groups).map(([d, list]) => `<h2>${/d/.test(d) ? t('planning', esc(d)) : esc(d)}</h2>` + list.map(s => `
       <div class="card site" onclick="openSite('${esc(s.nro)}')">
         <div class="nro">${esc(s.nro)}</div>
-        <div class="addr">${esc(s.adresse)}<br>${esc(s.cp)} ${esc(s.ville)}${s.note ? `<br><span class="note">${t('repasse')}</span>` : ''}${loc(s.alerte) ? `<div class="alerte">⚠️ ${esc(loc(s.alerte))}</div>` : ''}</div>
+        <div class="addr">${esc(s.adresse)}<br>${esc(s.cp)} ${esc(s.ville)}${s.note ? `<br><span class="note">${t('repasse')}</span>` : ''}${loc(s.alerte) ? `<div class="alerte">⚠️ ${esc(loc(s.alerte))}</div>` : ''}${tourActive() ? `<button class="tadd" onclick="event.stopPropagation();tourAdd('${esc(s.nro)}')">➕ ${t('t_add')}</button>` : ''}</div>
         ${pillHTML(s)}
       </div>`).join('')).join('')}
     <button class="btn ghost" onclick="renderAddSite()">${t('addSite')}</button>
@@ -356,61 +360,65 @@ function renderPlanning() {
     <div style="margin-top:6px;text-align:center;font-size:12px" class="muted">${t('version', esc(BUILD))}</div>
   </main>`;
   scrollTo(0, 0);
-  initTourMap();
 }
 
-// Carte « Tournée du jour » : ordre des sites, heure de RDV et contact (masquée une fois la date passée)
+// Carte « Tournée du jour » : ordre des sites, heure de RDV, contact, plan Google Maps.
+// L'ordre peut être changé sur le téléphone (▲ ▼, ajout / retrait d'un site) : il est mémorisé sur cet appareil.
 let TOUR = null;
 function tourActive() {
   if (!TOUR || !TOUR.etapes || !TOUR.etapes.length) return false;
   const [d, m, y] = String(TOUR.date || '').split('/').map(Number);
   return !(y && new Date(y, m - 1, d, 23, 59) < new Date());
 }
+const tourKey = () => 'crj_tour_order_' + (TOUR && TOUR.date || '');
+function tourOrder() {
+  if (!tourActive()) return [];
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(tourKey()) || 'null'); } catch (e) {}
+  if (!Array.isArray(o)) o = TOUR.etapes.map(e => e.nro);
+  return o.filter(n => siteBy(n));
+}
+function setTourOrder(o) { localStorage.setItem(tourKey(), JSON.stringify(o)); renderPlanning(); }
+function tourMove(i, d) { const o = tourOrder(), j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; setTourOrder(o); }
+function tourAdd(nro) { const o = tourOrder(); if (!o.includes(nro)) o.push(nro); setTourOrder(o); }
+function tourDel(nro) { if (!confirm(t('t_delQ', nro))) return; setTourOrder(tourOrder().filter(n => n !== nro)); }
+function tourReset() { localStorage.removeItem(tourKey()); renderPlanning(); }
 function tourCard() {
   if (!tourActive()) return '';
-  const steps = TOUR.etapes.map((e, i) => {
-    const s = siteBy(e.nro);
-    return `<div class="tstep" ${s ? `onclick="openSite('${esc(e.nro)}')"` : ''}>
+  const order = tourOrder();
+  const heure = nro => { const e = TOUR.etapes.find(x => x.nro === nro); return e ? loc(e.heure) : ''; };
+  const steps = order.map((nro, i) => {
+    const s = siteBy(nro);
+    return `<div class="tstep">
       <span class="tnum">${i + 1}</span>
-      <div style="flex:1"><b>${esc(e.nro)}</b>${loc(e.heure) ? ` <span class="theure">🕑 ${esc(loc(e.heure))}</span>` : ''}${s ? `<div class="muted" style="font-size:13px">${esc(s.adresse)} – ${esc(s.cp)} ${esc(s.ville)}</div>` : ''}</div>
-      ${s ? pillHTML(s) : ''}
+      <div style="flex:1;min-width:0" onclick="openSite('${esc(nro)}')"><b>${esc(nro)}</b>${heure(nro) ? ` <span class="theure">🕑 ${esc(heure(nro))}</span>` : ''}
+        <div class="muted" style="font-size:13px">${esc(s.adresse)} – ${esc(s.cp)} ${esc(s.ville)}</div>
+        <div style="margin-top:3px">${pillHTML(s)}</div></div>
+      <div class="tbtns">
+        <button class="tb" ${i ? '' : 'disabled'} onclick="tourMove(${i},-1)" aria-label="${t('t_up')}">▲</button>
+        <button class="tb" ${i < order.length - 1 ? '' : 'disabled'} onclick="tourMove(${i},1)" aria-label="${t('t_down')}">▼</button>
+        <button class="tb tdel" onclick="tourDel('${esc(nro)}')" aria-label="${t('t_del')}">✕</button>
+      </div>
     </div>`;
   }).join('');
+  const changed = localStorage.getItem(tourKey()) !== null;
   const c = TOUR.contact;
   const contact = c ? `<div class="tcontact">
       <div style="flex:1"><div class="muted" style="font-size:13px">👤 ${esc(loc(c.role) || t('t_contact'))}</div><b>${esc(c.nom)}</b><div>${esc(c.tel)}</div></div>
       ${c.tel ? `<a class="tcall" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ''))}">📞 ${t('t_call')}</a>` : ''}
     </div>` : '';
-  const g = TOUR.etapes.map(e => siteBy(e.nro)).filter(s => s && s.gps).map(s => gpsClean(s.gps));
-  const itin = g.length ? `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(g[g.length - 1])}${g.length > 1 ? '&waypoints=' + encodeURIComponent(g.slice(0, -1).join('|')) : ''}` : '';
-  const plan = g.length ? `<div id="tmap" class="tmap"></div><a class="nav titin" href="${itin}" target="_blank" rel="noopener">🗺️ ${t('t_itin')}</a>` : '';
-  return `<div class="card tour"><div class="ttitle">${t('t_title')}${TOUR.date ? ` – ${esc(TOUR.date)}` : ''}</div>${plan}${steps}${contact}</div>`;
-}
-// Plan OpenStreetMap (Leaflet chargé à la demande ; hors réseau, il reste la liste et le bouton itinéraire)
-let leafletP = null;
-function loadLeaflet() {
-  if (window.L) return Promise.resolve();
-  if (!leafletP) leafletP = new Promise((res, rej) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(l);
-    const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    sc.onload = res; sc.onerror = () => { leafletP = null; sc.remove(); rej(new Error('leaflet')); }; document.head.appendChild(sc);
-  });
-  return leafletP;
-}
-async function initTourMap() {
-  const el = document.getElementById('tmap');
-  if (!el) return;
-  try { await loadLeaflet(); } catch (e) { el.innerHTML = `<div class="muted tmapoff">${t('t_nomap')}</div>`; return; }
-  if (!el.isConnected) return;
-  const Lf = window.L; // (une constante L existe déjà pour le PDF)
-  const pts = TOUR.etapes.map((e, i) => [siteBy(e.nro), i + 1]).filter(([s]) => s && s.gps).map(([s, n]) => [gpsClean(s.gps).split(',').map(Number), n, s]);
-  const map = Lf.map(el, { scrollWheelZoom: false });
-  Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-  pts.forEach(([ll, n, s]) => Lf.marker(ll, { icon: Lf.divIcon({ className: '', html: `<div class="tpin">${n}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] }) })
-    .addTo(map).bindPopup(`<b>${n}. ${esc(s.nro)}</b><br>${esc(s.adresse)}<br>${esc(s.cp)} ${esc(s.ville)}<br><a href="#" onclick="openSite('${esc(s.nro)}');return false">${t('t_open')}</a>`));
-  const lls = pts.map(p => p[0]);
-  if (lls.length > 1) Lf.polyline(lls, { color: '#0b4f8a', weight: 3, dashArray: '6 6' }).addTo(map);
-  if (lls.length > 1) map.fitBounds(lls, { padding: [28, 28] }); else map.setView(lls[0], 14);
+  const g = order.map(n => siteBy(n)).filter(s => s.gps).map(s => gpsClean(s.gps));
+  let plan = '';
+  if (g.length) {
+    const itin = `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(g[g.length - 1])}${g.length > 1 ? '&waypoints=' + encodeURIComponent(g.slice(0, -1).join('|')) : ''}`;
+    const emb = g.length > 1
+      ? `https://www.google.com/maps/embed?origin=mfe&pb=!1m${4 * g.length + 1}!4m${4 * g.length}${g.map(p => { const [la, lo] = p.split(','); return `!4m3!3m2!1d${la}!2d${lo}`; }).join('')}!3m1!1sfr!5m1!1sfr`
+      : `https://maps.google.com/maps?q=${encodeURIComponent(g[0])}&z=14&hl=fr&output=embed`;
+    plan = `<div class="tmap"><iframe src="${emb}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Maps"></iframe></div>
+      <a class="nav titin" href="${itin}" target="_blank" rel="noopener">🗺️ ${t('t_itin', g.length)}</a>`;
+  }
+  return `<div class="card tour"><div class="ttitle">${t('t_title')}${TOUR.date ? ` – ${esc(TOUR.date)}` : ''}</div>${plan}${steps || `<div class="muted" style="padding:8px 0">${t('t_empty')}</div>`}
+    ${changed ? `<button class="link" style="margin:4px 0 6px" onclick="tourReset()">↺ ${t('t_reset')}</button>` : ''}${contact}</div>`;
 }
 
 function renderAddSite() {
