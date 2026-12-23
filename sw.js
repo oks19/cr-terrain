@@ -1,5 +1,5 @@
-const C = 'crj-202612221627';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fir-uQxKdmqH.bin', 'doc-27ojkCGM.bin', 'doc-NWOuTtx5.bin', 'doc-BI7eGYNB.bin', 'doc-xRbJb50y.bin', 'doc-sYl2hvVG.bin'];
+const C = 'crj-202612230210';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fir-zFlPqeEf.bin', 'doc-Rx7IRmdy.bin', 'doc-MMDdEDeH.bin', 'doc-9UpxA8AM.bin', 'doc-ZbneupI0.bin', 'doc-To7nnniQ.bin'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== 'crj-routes').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
